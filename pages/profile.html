@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Profile - AlaWabalo</title>
+	<link rel="stylesheet" href="../src/css/style.css">
+	<link rel="icon" href="../assets/img/logo.svg">
+</head>
+<body data-page="profile" data-auth="required" data-root="../">
+
+	<header id="top_bar">
+		<a id="logo" href="../index.html">AlaWabalo</a>
+		<nav id="nav_links">
+			<a href="about.html">About</a>
+			<a class="btn btn_outline" href="login.html">Log in</a>
+			<a class="btn btn_orange" href="signup.html">Sign up</a>
+		</nav>
+	</header>
+
+	<div id="page_layout">
+
+		<main id="main_column">
+
+			<section id="box_profile_header" class="card">
+				<div id="profile_banner"></div>
+
+				<div id="row_profile_main">
+					<div id="profile_avatar"></div>
+
+					<div id="box_profile_info">
+						<h2 id="profile_name"></h2>
+						<p id="profile_handle" class="muted"></p>
+						<p id="profile_bio"></p>
+						<p id="profile_joined" class="muted"></p>
+						<button id="edit_btn" class="btn btn_outline" type="button" hidden>Edit profile</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="row_profile_stats" class="row">
+				<div id="box_stat_posts" class="card stat_box"><b id="stat_posts">0</b><span class="muted">Posts</span></div>
+				<div id="box_stat_comments" class="card stat_box"><b id="stat_comments">0</b><span class="muted">Comments</span></div>
+				<div id="box_stat_score" class="card stat_box"><b id="stat_score">0</b><span class="muted">Score</span></div>
+			</section>
+
+			<p id="message" class="message" hidden></p>
+
+			<form id="edit_form" class="card" hidden>
+				<h3>Edit profile</h3>
+
+				<label for="edit_name">Display name</label>
+				<input type="text" id="edit_name" maxlength="40" required>
+
+				<label for="edit_bio">Bio</label>
+				<textarea id="edit_bio" rows="3" maxlength="300"></textarea>
+
+				<label class="check_row"><input type="checkbox" id="edit_private"> Make my profile private</label>
+
+				<div id="row_edit_buttons" class="row">
+					<button class="btn btn_orange" type="submit">Save</button>
+					<button id="cancel_edit" class="btn btn_outline" type="button">Cancel</button>
+				</div>
+			</form>
+
+			<div id="row_tabs" class="row">
+				<button id="tab_posts" class="tab_btn active_tab" type="button">Posts</button>
+				<button id="tab_comments" class="tab_btn" type="button">Comments</button>
+			</div>
+
+			<section id="profile_posts"></section>
+
+			<!-- COLUMN: comments (filled by main.js) -->
+			<section id="profile_comments" hidden></section>
+
+			<section id="box_danger_zone" class="card" hidden>
+				<h3>Danger zone</h3>
+				<p class="muted">Deleting your account also deletes all your posts and comments. This cannot be undone.</p>
+				<button class="btn btn_red" type="button" onclick="deleteAccount()">Delete my account</button>
+			</section>
+
+		</main>
+	</div>
+
+	<footer id="site_footer">
+		AlaWabalo - a small community with no tracking.
+		<a href="about.html">About</a><a href="privacy.html">Privacy</a>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+	<script src="../src/js/api.js"></script>
+	<script src="../src/js/main.js"></script>
+</body>
+</html>
